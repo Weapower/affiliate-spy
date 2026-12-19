@@ -1,0 +1,14 @@
+{
+    "actorSpecification": 1,
+    "name": "affiliate-spy",
+    "title": "Affiliate Spy: Competitor Affiliate Programs Finder",
+    "description": "See which affiliate programs any competitor earns from. Paste a website, blog, YouTube channel or link-in-bio page: it unmasks cloaked and shortened links and ranks brands by network (Amazon, Impact, ShareASale, CJ, PartnerStack...).",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile"
+}

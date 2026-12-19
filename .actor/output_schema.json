@@ -1,0 +1,26 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Affiliate Spy output",
+    "properties": {
+        "report": {
+            "type": "string",
+            "title": "HTML report: affiliate programs per competitor",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT"
+        },
+        "links": {
+            "type": "string",
+            "title": "Every affiliate link found (with network, brand and affiliate ID)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "programs": {
+            "type": "string",
+            "title": "Ranking of programs per competitor (JSON)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/PROGRAMS"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Summary: top 5 programs per competitor (JSON)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

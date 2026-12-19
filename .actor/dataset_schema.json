@@ -1,0 +1,40 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "source": { "type": "string", "description": "Competitor analyzed" },
+            "sourceType": { "type": "string", "description": "website, youtube-channel, youtube-video or link-in-bio" },
+            "foundOn": { "type": "string", "description": "Page or video where the link was found" },
+            "foundOnTitle": { "type": "string" },
+            "link": { "type": "string", "description": "The link as published" },
+            "finalUrl": { "type": "string", "description": "Where the link really goes after redirects" },
+            "redirectHops": { "type": "integer" },
+            "network": { "type": "string", "description": "Affiliate network or program type" },
+            "merchant": { "type": "string", "description": "Brand behind the link" },
+            "affiliateId": { "type": ["string", "null"], "description": "Competitor's affiliate ID, when visible" },
+            "note": { "type": ["string", "null"] }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Affiliate links",
+            "transformation": {
+                "fields": ["source", "merchant", "network", "affiliateId", "foundOnTitle", "foundOn", "link", "finalUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "source": { "label": "Competitor", "format": "text" },
+                    "merchant": { "label": "Brand", "format": "text" },
+                    "network": { "label": "Network", "format": "text" },
+                    "affiliateId": { "label": "Affiliate ID", "format": "text" },
+                    "foundOnTitle": { "label": "Page / video", "format": "text" },
+                    "foundOn": { "label": "URL", "format": "link" },
+                    "link": { "label": "Link", "format": "link" },
+                    "finalUrl": { "label": "Goes to", "format": "link" }
+                }
+            }
+        }
+    }
+}

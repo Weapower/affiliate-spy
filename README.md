@@ -10,6 +10,8 @@ Affiliate Spy reads them all, unmasks every hidden link, and gives you a simple 
 
 > **Top programs for @techcreator:** NordVPN (Impact), 14 videos · Amazon (tag `techcr-20`), 11 videos · Notion (PartnerStack), 6 videos…
 
+![Example report: affiliate programs found on a website and a YouTube channel](https://raw.githubusercontent.com/Weapower/affiliate-spy/main/docs/report-example.png)
+
 ## What you can analyze
 
 | Paste… | What it reads |

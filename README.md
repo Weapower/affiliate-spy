@@ -37,6 +37,33 @@ Mix them in one run: compare a blog, a YouTube channel and an Instagram creator'
 - **Dataset**: every affiliate link found, with competitor, page or video, brand, network, affiliate ID, original link and final destination. Download it as Excel, CSV or JSON.
 - **PROGRAMS** and **SUMMARY** records for automations (Google Sheets, Make, Zapier, n8n, AI agents).
 
+## Output format (for developers and AI agents)
+
+Every dataset item is one affiliate link:
+
+```json
+{
+  "source": "scrapescraping.com",
+  "sourceType": "website",
+  "foundOn": "https://scrapescraping.com/",
+  "foundOnTitle": "Reliable Web Data, Scraping Tools & Guides",
+  "link": "https://www.apify.com/?fpr=i6ouv",
+  "finalUrl": "https://apify.com/?fpr=i6ouv",
+  "redirectHops": 1,
+  "network": "FirstPromoter",
+  "merchant": "Apify",
+  "affiliateId": "i6ouv",
+  "note": null
+}
+```
+
+- `sourceType` is `website`, `youtube-channel`, `youtube-video` or `link-in-bio`.
+- `affiliateId` and `note` can be `null`. `merchant` is `"Unknown merchant"` when a network hides the destination.
+- The **`PROGRAMS`** record in the key-value store holds a ready-made ranking per competitor: `[{ source, type, analyzed, programs: [{ merchant, network, mentions, links, affiliateIds, pages, exampleLink }] }]`, sorted by `mentions` (pages or videos where the brand appears). Use it for leaderboards and progress bars.
+- The **`SUMMARY`** record has totals and the top 5 programs per competitor; **`REPORT`** is the HTML report.
+
+Full reference with every field, all `network` values and API examples: [docs/OUTPUT_FORMAT.md](https://github.com/Weapower/affiliate-spy/blob/main/docs/OUTPUT_FORMAT.md)
+
 ## How to use it
 
 1. Open [Affiliate Spy on Apify](https://apify.com/b.bouhacina/affiliate-spy?fpr=i6ouv) and click **Try for free**.
